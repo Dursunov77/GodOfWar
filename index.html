@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>God of War: Legends</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Lato:wght@300;400;700&family=Noto+Sans+Runic&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="mood-north">
+
+    <!-- PRELOADER -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <i data-lucide="omega" class="preloader-icon"></i>
+            <div class="loader-ring"></div>
+        </div>
+        <div class="preloader-text">ЗАГРУЗКА...</div>
+    </div>
+
+    <!-- CANVAS PARTICLES -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- CUSTOM CURSOR -->
+    <div id="custom-cursor"></div>
+
+    <!-- TIME OVERLAY -->
+    <div class="time-overlay" id="timeOverlay"></div>
+
+    <!-- BACKGROUND PARALLAX -->
+    <div class="parallax-layer" id="heroBg"></div>
+
+    <!-- AUDIO PLAYER -->
+    <audio id="bgMusic" loop>
+        <source src="music/fon.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- LORE MODAL -->
+    <div class="lore-modal" id="loreModal">
+        <div class="lore-content">
+            <button class="close-modal mouse-hover" id="closeModalBtn"><i data-lucide="x"></i></button>
+            <div class="lore-header" id="modalImg"></div>
+            <div class="lore-body">
+                <h2 class="lore-title" id="modalTitle"></h2>
+                <p class="lore-text" id="modalDesc"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container header-container">
+            <div class="logo mouse-hover">
+                <i data-lucide="axe" size="32"></i>
+                <span>CHRONICLES</span>
+            </div>
+            
+            <!-- Desktop Nav -->
+            <nav class="desktop-nav">
+                <ul>
+                    <li><a href="#hero" class="mouse-hover">Главная</a></li>
+                    <li><a href="#bestiary" class="mouse-hover">Враги</a></li>
+                    <li><a href="#legend" class="mouse-hover">Легенда</a></li>
+                    <li><a href="#arsenal" class="mouse-hover">Арсенал</a></li>
+                    <li><a href="#runes" class="mouse-hover">Руны</a></li>
+                    <li><a href="#translator" class="mouse-hover">Имя</a></li>
+                </ul>
+            </nav>
+
+            <!-- Burger Button -->
+            <button class="burger-btn mouse-hover" id="burgerBtn" aria-label="Menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU OVERLAY -->
+    <div class="mobile-menu" id="mobileMenu">
+        <nav>
+            <ul>
+                <li><a href="#hero" class="mobile-link">Главная</a></li>
+                <li><a href="#bestiary" class="mobile-link">Враги</a></li>
+                <li><a href="#legend" class="mobile-link">Легенда</a></li>
+                <li><a href="#arsenal" class="mobile-link">Арсенал</a></li>
+                <li><a href="#runes" class="mobile-link">Руны</a></li>
+                <li><a href="#translator" class="mobile-link">Имя</a></li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- CONTROLS SIDEBAR -->
+    <div class="controls-wrapper">
+        <!-- MOOD SWITCHER -->
+        <div class="control-group">
+            <button class="control-btn mouse-hover" data-mood="sparta" title="Спарта"><i data-lucide="flame"></i></button>
+            <button class="control-btn mouse-hover active" data-mood="north" title="Мидгард"><i data-lucide="snowflake"></i></button>
+            <button class="control-btn mouse-hover" data-mood="valhalla" title="Асгард"><i data-lucide="crown"></i></button>
+            <button class="control-btn mouse-hover" data-mood="abyss" title="Хель"><i data-lucide="ghost"></i></button>
+        </div>
+
+        <!-- TIME CONTROLS -->
+        <div class="control-group row-group-mobile">
+            <button class="control-btn mouse-hover" data-time="day" title="День"><i data-lucide="sun"></i></button>
+            <button class="control-btn mouse-hover" data-time="evening" title="Вечер"><i data-lucide="sunset"></i></button>
+            <button class="control-btn mouse-hover" data-time="night" title="Ночь"><i data-lucide="moon"></i></button>
+        </div>
+        
+        <div class="control-group">
+            <button class="control-btn mouse-hover" id="autoTimeBtn" title="АВТО Время">
+                <i data-lucide="clock"></i>
+            </button>
+        </div>
+        
+        <button class="control-btn mouse-hover sound-btn" id="soundBtn">
+            <i data-lucide="volume-x"></i>
+        </button>
+    </div>
+
+    <!-- CLOCK WIDGET -->
+    <div class="clock-container mouse-hover" id="clockWidget">
+        <div class="clock-time" id="gameClock">12:00</div>
+        <div class="clock-label" id="timePeriod">День</div>
+    </div>
+
+    <!-- SECTIONS -->
+    <main>
+        <section id="hero">
+            <div class="content-wrapper">
+                <h1 id="heroTitle" class="animate-pop-in">GOD OF WAR</h1>
+                <p id="heroDesc" class="reveal animate-fade-up">Хронология легендарных битв и мифических земель.</p>
+            </div>
+        </section>
+
+        <section id="bestiary" class="reveal">
+            <h2 class="section-title">Враги</h2>
+            <div class="grid-container" id="bestiaryGrid"></div>
+        </section>
+
+        <section id="allies" class="reveal">
+            <h2 class="section-title">Союзники</h2>
+            <div class="grid-container" id="alliesGrid"></div>
+        </section>
+
+        <section id="legend" class="reveal">
+            <h2 class="section-title">Легенда и Мир</h2>
+            <div class="legend-container">
+                <div class="model-box">
+                    <div class="sketchfab-embed-wrapper">
+                        <iframe title="Kratos" frameborder="0" allowfullscreen mozallowfullscreen="true" webkitallowfullscreen="true" allow="autoplay; fullscreen; xr-spatial-tracking" xr-spatial-tracking execution-while-out-of-viewport execution-while-not-rendered web-share src="https://sketchfab.com/models/14486574ccea49a5b12203d9daebf77b/embed?autospin=1&autostart=1&transparent=1"> </iframe>
+                    </div>
+                    <!-- Block interaction layer -->
+                    <div class="model-blocker"></div>
+                </div>
+                <div class="realm-info-box">
+                    <h3 id="realmTitle">Мидгард</h3>
+                    <div class="realm-img" id="realmImg"></div>
+                    <p id="realmDesc">Описание мира...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="arsenal" class="reveal">
+            <h2 class="section-title">Арсенал</h2>
+            <div class="grid-container" id="arsenalGrid"></div>
+        </section>
+        
+        <section id="runes" class="reveal">
+            <h2 class="section-title">Тайны Рун</h2>
+            <div class="grid-container" id="runeGrid"></div>
+        </section>
+
+        <section id="translator" class="reveal">
+            <h2 class="section-title">Ваше Имя в Истории</h2>
+            <div class="translator-box">
+                <div class="trans-input-wrapper">
+                    <input type="text" class="trans-input mouse-hover" id="nameInput" placeholder="Введите имя...">
+                </div>
+                <div class="trans-output" id="runeOutput"></div>
+                <p class="trans-hint">Впишите свое имя, чтобы увидеть его истинное начертание.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

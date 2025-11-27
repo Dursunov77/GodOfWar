@@ -1,0 +1,606 @@
+/* =========================================
+   1. CORE VARIABLES (GHOST OF TSUSHIMA THEME)
+   ========================================= */
+:root {
+    /* Base Colors - Tsushima Palette (Enhanced) */
+    --primary: #ff3333;        /* Vivid Sakai Red */
+    --secondary: #1a1a1a;      /* Dark Charcoal */
+    --bg-base: #050505;        /* Sumi Ink Black */
+    --text-main: #f0f0f0;      /* Bright Rice Paper */
+    --text-muted: #a0a0a0;     /* Silver Stone */
+    
+    /* UI Elements */
+    --nav-bg: rgba(0, 0, 0, 0.85); /* Deepest Ink */
+    --border-radius: 4px;      /* Slightly softer but still sharp */
+    
+    /* Typography */
+    --font-display: 'Cinzel', serif;
+    --font-body: 'Lato', sans-serif;
+    --font-runic: 'Noto Sans Runic', sans-serif;
+    
+    --cursor-size: 20px;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --header-height: 80px;
+}
+
+/* MOODS - SEASONS & STYLES (REFINED COLORS) */
+
+/* Sparta -> Path of the Warrior (Deep Crimson & Obsidian) */
+body.mood-sparta { 
+    --primary: #ff2a2a;        /* Blood Red */
+    --bg-base: #0f0202;        /* Darkest Ember */
+    --text-muted: #ff8888;     /* Faded Rose */
+    --secondary: #2a0505;
+}
+
+/* North -> Ghost of Yarikawa (Glacial Blue & Night) */
+body.mood-north { 
+    --primary: #64daff;        /* Spirit Blue */
+    --bg-base: #020810;        /* Midnight Blue */
+    --text-muted: #8ecae6;     /* Frost Grey */
+    --secondary: #0a1520;
+}
+
+/* Valhalla -> Golden Forest (Rich Gold & Deep Brown) */
+body.mood-valhalla { 
+    --primary: #ffcc00;        /* Imperial Gold */
+    --bg-base: #140f00;        /* Deep Shadow */
+    --text-muted: #e6c275;     /* Autumn Leaf */
+    --secondary: #2b2200;
+}
+
+/* Abyss -> Wandering Ronin (Toxic Green & Mist) */
+body.mood-abyss { 
+    --primary: #00ff9d;        /* Spirit Fire Green */
+    --bg-base: #00120b;        /* Swamp Dark */
+    --text-muted: #7affc8;     /* Pale Mist */
+    --secondary: #00291d;
+}
+
+/* =========================================
+   2. GLOBAL RESET & BASE
+   ========================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+/* REMOVED scroll-behavior: smooth to fix lag */
+html {
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    transition: background-color 1.5s var(--ease-smooth), color 1s ease;
+    overflow-x: hidden;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+}
+
+/* PRELOADER - Ink Style */
+#preloader {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: #000; z-index: 9999;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+.preloader-content {
+    position: relative; width: 120px; height: 120px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+}
+.preloader-icon {
+    color: var(--primary); width: 60px; height: 60px;
+    position: relative; z-index: 2;
+    filter: drop-shadow(0 0 20px var(--primary));
+    animation: pulse 3s infinite ease-in-out;
+}
+.loader-ring {
+    position: absolute; width: 100%; height: 100%;
+    border: 1px solid transparent; 
+    border-top-color: var(--primary); 
+    border-bottom-color: transparent;
+    border-radius: 50%; 
+    animation: spin 2s linear infinite;
+    opacity: 0.8;
+    box-shadow: 0 0 25px rgba(var(--primary), 0.2);
+}
+.preloader-text {
+    font-family: var(--font-display);
+    color: var(--text-main);
+    letter-spacing: 8px;
+    font-size: 1rem;
+    animation: blink 2s infinite;
+    text-transform: uppercase;
+}
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+@keyframes pulse { 0% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 0.8; } }
+@keyframes blink { 0%, 100% { opacity: 0.7; } 50% { opacity: 0.3; } }
+
+/* Canvas & Overlays */
+.parallax-layer {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+    z-index: -2; opacity: 0.3; /* Adjusted for better text readability */
+    background-size: cover; background-position: center;
+    transition: opacity 1s, background-image 1s;
+    filter: sepia(10%) contrast(1.2) brightness(0.8); /* Cinematic look */
+}
+
+#particle-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+
+.time-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 2;
+    transition: background 1.5s ease, mix-blend-mode 1.5s;
+}
+
+/* Animations - Sharp & Sudden like a strike */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+    0% { opacity: 0; transform: scale(0.9); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.reveal {
+    opacity: 0; 
+    transform: translateY(30px);
+    transition: all 0.8s var(--ease-smooth);
+}
+.reveal.active { 
+    opacity: 1; 
+    transform: translateY(0); 
+}
+
+.card-appear {
+    animation: fadeInUp 0.6s var(--ease-smooth) forwards;
+}
+
+.animate-pop-in { animation: popIn 0.8s var(--ease-smooth) forwards; }
+.animate-fade-up { animation: fadeInUp 0.8s var(--ease-smooth) 0.2s forwards; opacity: 0; }
+
+/* Custom Cursor - Brush Style */
+#custom-cursor {
+    position: fixed; top: 0; left: 0;
+    width: var(--cursor-size); height: var(--cursor-size);
+    border: 1px solid var(--primary); 
+    border-radius: 50%;
+    transform: translate(-50%, -50%); pointer-events: none; z-index: 9999;
+    transition: transform 0.1s, width 0.3s, height 0.3s, border-color 0.3s;
+    mix-blend-mode: exclusion;
+    box-shadow: 0 0 10px var(--primary);
+}
+#custom-cursor.hovered {
+    width: 40px; height: 40px; 
+    background: var(--primary); 
+    border-color: transparent; 
+    mix-blend-mode: normal;
+    opacity: 0.8;
+    box-shadow: 0 0 20px var(--primary);
+}
+#custom-cursor::after {
+    content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 4px; height: 4px; background: var(--text-main); border-radius: 50%;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 0; }
+
+/* Typography */
+h1, h2, h3 { font-family: var(--font-display); text-transform: uppercase; letter-spacing: 4px; font-weight: 400; }
+a { text-decoration: none; color: inherit; transition: 0.3s; cursor: pointer; }
+
+/* =========================================
+   3. HEADER & NAVIGATION
+   ========================================= */
+header {
+    position: fixed; top: 0; width: 100%; height: var(--header-height);
+    z-index: 1000;
+    background: linear-gradient(to bottom, var(--nav-bg), transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: none;
+    transition: all 0.3s ease;
+}
+
+.header-container {
+    display: flex; justify-content: space-between; align-items: center;
+    height: 100%; padding: 0 5%;
+}
+
+.logo { 
+    font-size: 1.4rem; font-weight: 700; 
+    color: var(--text-main); display: flex; align-items: center; gap: 12px; 
+    z-index: 1001; letter-spacing: 2px;
+}
+.logo i { color: var(--primary); filter: drop-shadow(0 0 5px var(--primary)); }
+
+/* Desktop Nav */
+.desktop-nav ul { display: flex; list-style: none; gap: 40px; }
+.desktop-nav a {
+    position: relative; font-size: 0.9rem; font-weight: 400; letter-spacing: 2px; padding: 5px 0; opacity: 0.7;
+    text-transform: uppercase;
+}
+.desktop-nav a:hover { color: var(--text-main); opacity: 1; text-shadow: 0 0 15px var(--primary); }
+.desktop-nav a::after {
+    content: ''; position: absolute; bottom: 0; left: 50%; width: 0%; height: 1px;
+    background: var(--primary); transition: width 0.3s ease, left 0.3s ease;
+    box-shadow: 0 0 5px var(--primary);
+}
+.desktop-nav a:hover::after { width: 100%; left: 0; }
+
+/* Burger Button */
+.burger-btn {
+    display: none; flex-direction: column; justify-content: space-between;
+    width: 30px; height: 18px; background: transparent; border: none; z-index: 1002;
+    cursor: pointer;
+}
+.burger-btn span {
+    width: 100%; height: 1px; background: var(--text-main); border-radius: 0;
+    transition: all 0.3s ease;
+}
+.burger-btn.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); background: var(--primary); }
+.burger-btn.active span:nth-child(2) { opacity: 0; }
+.burger-btn.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); background: var(--primary); }
+
+/* Mobile Menu - Paper Style */
+.mobile-menu {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+    background: var(--bg-base);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 999;
+    transform: translateX(100%); transition: transform 0.6s var(--ease-smooth);
+}
+.mobile-menu::before {
+    /* Texture overlay */
+    content: ""; position: absolute; top:0; left:0; width: 100%; height: 100%;
+    background-image: url('https://www.transparenttextures.com/patterns/rice-paper.png');
+    opacity: 0.05; pointer-events: none;
+}
+.mobile-menu.active { transform: translateX(0); }
+.mobile-menu ul { list-style: none; text-align: center; }
+.mobile-menu li { margin: 30px 0; opacity: 0; transform: translateY(10px); transition: 0.5s; }
+.mobile-menu.active li { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+.mobile-link { font-family: var(--font-display); font-size: 1.8rem; color: var(--text-main); text-transform: uppercase; letter-spacing: 4px; }
+.mobile-link:hover { color: var(--primary); text-shadow: 0 0 20px var(--primary); }
+
+/* =========================================
+   4. LAYOUT SECTIONS
+   ========================================= */
+section {
+    min-height: 100vh; padding: 120px 5% 60px;
+    display: flex; flex-direction: column; justify-content: center;
+    position: relative; z-index: 10;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.section-title {
+    text-align: center; font-size: 3rem; margin-bottom: 70px;
+    color: var(--text-main); text-shadow: none;
+    position: relative; display: inline-block; align-self: center;
+    border-left: 3px solid var(--primary); 
+    padding-left: 20px;
+    transition: 0.5s;
+}
+.section-title:hover { text-shadow: 0 0 15px var(--primary); border-left-width: 5px; }
+.section-title::after { display: none; } 
+
+/* =========================================
+   5. CONTROLS (Left Sidebar - Mon Crest Style)
+   ========================================= */
+.controls-wrapper {
+    position: fixed; left: 40px; top: 50%; transform: translateY(-50%);
+    z-index: 200; display: flex; flex-direction: column; gap: 25px; align-items: center;
+    transition: all 0.3s ease;
+}
+
+.control-group {
+    display: flex; flex-direction: column; gap: 15px;
+    background: transparent; padding: 0;
+    border-radius: 0; border: none;
+    backdrop-filter: none; box-shadow: none;
+}
+.control-group.row-group-mobile { display: flex; flex-direction: column; gap: 15px; } 
+
+.control-btn {
+    width: 50px; height: 50px; border-radius: 50%; 
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(0,0,0,0.6); color: var(--text-muted);
+    display: flex; align-items: center; justify-content: center;
+    transition: 0.4s var(--ease-smooth);
+    position: relative;
+}
+/* Active State - Red Sun / Seal style */
+.control-btn:hover, .control-btn.active {
+    background: var(--primary); color: #fff;
+    border-color: var(--primary);
+    box-shadow: 0 0 25px var(--primary); 
+    transform: scale(1.1);
+}
+.sound-btn { background: transparent; border: 1px solid rgba(255,255,255,0.1); }
+
+/* =========================================
+   6. CARDS & GRID
+   ========================================= */
+.grid-container {
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 40px; max-width: 1400px; margin: 0 auto; width: 100%;
+}
+.card {
+    background: linear-gradient(135deg, rgba(20,20,20,0.9), rgba(10,10,10,0.95));
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 2px; /* Sharp corners */
+    overflow: hidden;
+    transition: 0.5s var(--ease-smooth); position: relative;
+    backdrop-filter: blur(5px); cursor: pointer !important;
+    opacity: 0; 
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+/* Red accent line on hover */
+.card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 2px;
+    background: var(--primary); transform: scaleX(0); transform-origin: left; transition: 0.4s ease; z-index: 5;
+    box-shadow: 0 0 10px var(--primary);
+}
+.card:hover::before { transform: scaleX(1); }
+
+.card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 10px 40px rgba(0,0,0,0.8); }
+.card-img { 
+    height: 220px; width: 100%; 
+    background-size: cover; background-position: center; 
+    transition: 0.8s; filter: grayscale(60%) contrast(1.1);
+}
+.card:hover .card-img { transform: scale(1.05); filter: grayscale(0%); }
+.card-content { padding: 30px; border-top: 1px solid rgba(255,255,255,0.05); }
+.card h3 { font-size: 1.1rem; margin-bottom: 8px; color: var(--text-main); letter-spacing: 1px; font-weight: 700; transition: 0.3s; }
+.card:hover h3 { color: var(--primary); }
+.card p { font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+
+/* Gear Card */
+.card-gear { text-align: center; padding: 50px 20px; border: 1px solid rgba(255,255,255,0.05); }
+.card-gear i { width: 50px; height: 50px; color: var(--primary); margin-bottom: 20px; opacity: 0.8; transition: 0.3s; filter: drop-shadow(0 0 5px rgba(0,0,0,0.5)); }
+.card-gear:hover i { transform: scale(1.2); opacity: 1; filter: drop-shadow(0 0 15px var(--primary)); }
+
+/* =========================================
+   7. LEGEND SECTION (3D)
+   ========================================= */
+.legend-container {
+    display: flex; flex-wrap: wrap; gap: 0; /* Connected look */
+    max-width: 1200px; margin: 0 auto; width: 100%;
+    align-items: stretch; justify-content: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+}
+
+.model-box {
+    flex: 1 1 500px;
+    background: rgba(0, 0, 0, 0.7); 
+    border-right: 1px solid rgba(255,255,255,0.05);
+    border-radius: 0; overflow: hidden;
+    height: 500px; position: relative;
+}
+.sketchfab-embed-wrapper, .model-box iframe { width: 100%; height: 100%; border: none; }
+.model-blocker { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; cursor: default; }
+
+.realm-info-box {
+    flex: 1 1 400px;
+    background: rgba(10, 10, 10, 0.8); 
+    border-radius: 0; padding: 50px;
+    backdrop-filter: blur(10px); display: flex; flex-direction: column; gap: 25px; justify-content: center;
+    border-top: 1px solid rgba(255,255,255,0.05); /* Mobile fix */
+}
+.realm-info-box h3 { font-size: 2.2rem; color: var(--primary); margin-bottom: 10px; text-shadow: 0 0 15px var(--primary); }
+.realm-img {
+    width: 100%; height: 200px;
+    background-size: cover; background-position: center;
+    border-radius: 2px; border: 1px solid rgba(255,255,255,0.1);
+    filter: sepia(30%); transition: 0.5s;
+}
+.realm-info-box:hover .realm-img { filter: sepia(0%); border-color: var(--primary); box-shadow: 0 0 20px rgba(var(--primary), 0.2); }
+.realm-info-box p { color: var(--text-main); font-size: 1rem; line-height: 1.8; opacity: 0.9; }
+
+/* =========================================
+   8. RUNES & TRANSLATOR
+   ========================================= */
+/* Rune Grid - Stone Tablets */
+.rune-stone {
+    background: #111; 
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px; height: 160px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-runic); font-size: 3.5rem; color: #555;
+    transition: 0.4s; position: relative; overflow: hidden; opacity: 0;
+}
+.rune-stone::before {
+    content: ''; position: absolute; top: 5px; right: 5px; width: 10px; height: 10px;
+    border-top: 1px solid var(--primary); border-right: 1px solid var(--primary);
+    opacity: 0; transition: 0.3s;
+}
+.rune-stone::after {
+    content: ''; position: absolute; bottom: 5px; left: 5px; width: 10px; height: 10px;
+    border-bottom: 1px solid var(--primary); border-left: 1px solid var(--primary);
+    opacity: 0; transition: 0.3s;
+}
+.rune-stone:hover {
+    background: #0a0a0a; color: var(--primary);
+    box-shadow: inset 0 0 30px rgba(0,0,0,0.8), 0 0 15px var(--primary);
+    transform: translateY(-2px);
+    text-shadow: 0 0 15px var(--primary);
+}
+.rune-stone:hover::before, .rune-stone:hover::after { opacity: 1; box-shadow: 0 0 5px var(--primary); }
+
+.rune-info-hover {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(10, 10, 10, 0.95);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 15px;
+    opacity: 0; transition: 0.4s; transform: translateY(10px);
+}
+.rune-stone:hover .rune-info-hover { opacity: 1; transform: translateY(0); }
+.rune-name { font-family: var(--font-display); font-size: 1.2rem; color: var(--primary); margin-bottom: 10px; letter-spacing: 2px; }
+.rune-mean { font-family: var(--font-body); font-size: 0.8rem; color: #ccc; line-height: 1.4; font-style: italic; }
+
+/* Translator - Scroll Style */
+#translator { text-align: center; }
+.translator-box {
+    background: #080808; 
+    border-top: 2px solid var(--primary);
+    border-bottom: 2px solid var(--primary);
+    border-radius: 0; padding: 60px; 
+    max-width: 800px; margin: 0 auto;
+    position: relative; overflow: hidden;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+}
+.trans-input-wrapper { position: relative; z-index: 1; margin-bottom: 40px; }
+.trans-input {
+    width: 100%; padding: 15px; font-size: 1.5rem;
+    background: transparent; border: none; 
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    border-radius: 0; color: var(--primary);
+    font-family: var(--font-display); text-align: center; outline: none; transition: 0.4s;
+    text-transform: uppercase; letter-spacing: 4px;
+}
+.trans-input::placeholder { color: rgba(255,255,255,0.1); font-family: var(--font-body); letter-spacing: 1px; }
+.trans-input:focus { border-bottom-color: var(--primary); background: transparent; box-shadow: 0 10px 20px -10px var(--primary); }
+.trans-output {
+    font-family: var(--font-runic); font-size: 5rem; color: var(--text-main);
+    min-height: 100px; text-shadow: 0 0 25px var(--primary);
+    word-break: break-all; position: relative; z-index: 1; transition: 0.3s;
+}
+.trans-hint { color: var(--text-muted); margin-top: 30px; font-size: 0.8rem; position: relative; z-index: 1; letter-spacing: 1px; opacity: 0.6; }
+
+/* =========================================
+   9. CLOCK & HERO
+   ========================================= */
+.clock-container {
+    position: fixed; bottom: 40px; right: 40px; z-index: 100;
+    display: flex; flex-direction: column; align-items: flex-end;
+    cursor: pointer; transition: 0.3s;
+}
+.clock-container:hover { transform: scale(1.05); }
+.clock-time { 
+    font-family: var(--font-display); font-weight: 400; 
+    font-size: 3rem; color: var(--text-main); line-height: 1; 
+    border-right: 3px solid var(--primary); padding-right: 15px;
+    text-shadow: 0 0 20px var(--primary);
+}
+.clock-label { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 3px; margin-top: 5px; padding-right: 18px; }
+
+#heroTitle { 
+    font-size: 7vw; line-height: 1; margin-bottom: 30px;
+    color: var(--text-main);
+    text-shadow: 0 0 30px rgba(var(--primary), 0.5); /* Glowing text */
+    text-align: center; width: 100%; display: block;
+    letter-spacing: 10px;
+}
+#heroDesc {
+    font-size: 1.2rem; max-width: 600px; color: var(--text-muted); 
+    text-align: center; margin: 0 auto; display: block;
+    letter-spacing: 2px; text-transform: uppercase;
+    border-top: 1px solid var(--primary); padding-top: 20px;
+}
+
+/* =========================================
+   10. MODAL
+   ========================================= */
+.lore-modal {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);
+    z-index: 2000; display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none; transition: opacity 0.5s ease;
+}
+.lore-modal.active { opacity: 1; pointer-events: all; }
+.lore-content {
+    background: #050505; border: 1px solid var(--primary);
+    border-radius: 2px; width: 90%; max-width: 800px;
+    overflow: hidden; transform: scale(0.95); transition: transform 0.5s var(--ease-smooth);
+    box-shadow: 0 0 100px rgba(var(--primary), 0.2); position: relative;
+    display: flex; flex-direction: column;
+}
+.lore-modal.active .lore-content { transform: scale(1); }
+.lore-header { height: 350px; background-size: cover; background-position: center; position: relative; }
+.lore-header::after {
+    content:''; position: absolute; bottom: 0; left: 0; width: 100%; height: 200px;
+    background: linear-gradient(to top, #050505, transparent);
+}
+.lore-body { padding: 50px; text-align: left; position: relative; z-index: 2; margin-top: -80px; }
+.lore-title { 
+    font-size: 3.5rem; color: var(--text-main); margin-bottom: 20px; 
+    border-left: 4px solid var(--primary); padding-left: 20px;
+    text-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+.lore-text { font-size: 1.1rem; line-height: 1.8; color: #bbb; }
+.close-modal {
+    position: absolute; top: 30px; right: 30px; z-index: 10;
+    background: transparent; border: 1px solid rgba(255,255,255,0.2); color: white;
+    width: 50px; height: 50px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; transition: 0.3s;
+}
+.close-modal:hover { background: var(--primary); border-color: var(--primary); transform: rotate(90deg); }
+
+/* =========================================
+   11. ADAPTABILITY (MEDIA QUERIES)
+   ========================================= */
+@media (max-width: 1024px) {
+    .legend-container { flex-direction: column; border: none; }
+    .model-box { border-radius: 2px; height: 400px; border-right: none; }
+    .realm-info-box { border-radius: 2px; width: 100%; border-top: 1px solid rgba(255,255,255,0.1); }
+}
+
+@media (max-width: 768px) {
+    /* Cursor */
+    * { cursor: auto; }
+    #custom-cursor { display: none; }
+
+    /* Nav */
+    .desktop-nav { display: none; }
+    .burger-btn { display: flex; }
+
+    /* Text */
+    #heroTitle { font-size: 3.5rem; letter-spacing: 5px; }
+    .section-title { font-size: 2.2rem; }
+    
+    /* LEFT SIDEBAR CONTROLS ON MOBILE */
+    .controls-wrapper { 
+        left: 10px; top: 50%; bottom: auto; 
+        transform: translateY(-50%) scale(0.8); /* Scale down to save space */
+        transform-origin: left center;
+        width: auto; padding: 0; align-items: flex-start;
+        /* Ensure it's above content but doesn't block too much */
+        pointer-events: none; /* Let clicks pass through empty areas */
+    }
+    .controls-wrapper > * { pointer-events: auto; /* Re-enable clicks on buttons */ }
+    
+    .control-group { padding: 0; border: none; background: transparent; box-shadow: none; backdrop-filter: none; }
+    .control-btn { 
+        width: 40px; height: 40px; 
+        background: rgba(0,0,0,0.8); 
+        border-color: rgba(255,255,255,0.2); 
+    }
+    
+    /* Clock */
+    .clock-container { bottom: 20px; right: 20px; align-items: flex-end; }
+    .clock-time { font-size: 1.8rem; border-right-width: 2px; }
+
+    /* Modal */
+    .lore-content { width: 100%; height: 100%; border-radius: 0; max-height: 100vh; }
+    .lore-header { height: 250px; }
+    .lore-body { padding: 30px 20px; margin-top: -50px; }
+    .lore-title { font-size: 2.5rem; }
+    .close-modal { top: 20px; right: 20px; }
+    
+    /* Legend */
+    .model-box { height: 300px; }
+    .realm-info-box { padding: 30px 20px; }
+    
+    /* Translator */
+    .translator-box { padding: 40px 20px; }
+    .trans-input { font-size: 1.2rem; }
+    .trans-output { font-size: 3rem; }
+}
